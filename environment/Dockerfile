@@ -17,13 +17,16 @@ ENV AIND_PAVLOVIAN_DATA_UTILS_COMMIT=6644373300a243f0ab0298d16d310ca14e62a8cd
 ENV AIND_DYNAMIC_FORAGING_BASIC_ANALYSIS_COMMIT=v0.4.8
 ENV AIND_DYNAMIC_FORAGING_DATA_UTILS_COMMIT=v0.1.62
 ENV RACHEL_ANALYSIS_UTILS_COMMIT=2c4b835ef9a2d44ed0313c1d20449f7a95a90819
+ENV AIND_BWNM_FIBER_DATA_CURATION_UTILS_COMMIT=ce300dad9809055f9d481a832358010984091d65
+
 
 RUN --mount=type=secret,id=git-access-token \
     GIT_ACCESS_TOKEN="$(cat /run/secrets/git-access-token)" \
     pip install -U --no-cache-dir \
     aind-analysis-arch-result-access==1.0 \
     ipykernel==6.30.0 \
-    fastparquet==2025.12.0 \
+    pyarrow==25.0.1 \
+    fastparquet==2025.12.0 \ 
     ipympl==0.9.6 \
     matplotlib==3.7.5 \
     numpy==1.26.4 \
@@ -49,4 +52,5 @@ RUN --mount=type=secret,id=git-access-token \
     -e git+https://github.com/AllenNeuralDynamics/aind-pavlovian-data-utils@${AIND_PAVLOVIAN_DATA_UTILS_COMMIT}#egg=aind-pavlovian-data-utils \
     -e git+https://github.com/AllenNeuralDynamics/aind-dynamic-foraging-basic-analysis.git@${AIND_DYNAMIC_FORAGING_BASIC_ANALYSIS_COMMIT}#egg=aind-dynamic-foraging-basic-analysis \
     -e git+https://github.com/AllenNeuralDynamics/aind-dynamic-foraging-data-utils.git@${AIND_DYNAMIC_FORAGING_DATA_UTILS_COMMIT}#egg=aind-dynamic-foraging-data-utils \
-    -e git+https://github.com/AllenNeuralDynamics/rachel-analysis-utils@${RACHEL_ANALYSIS_UTILS_COMMIT}#egg=rachel-analysis-utils
+    -e git+https://github.com/AllenNeuralDynamics/rachel-analysis-utils@${RACHEL_ANALYSIS_UTILS_COMMIT}#egg=rachel-analysis-utils \
+    -e git+https://github.com/AllenNeuralDynamics/aind-bwnm-fiber-data-curation-utils@${AIND_BWNM_FIBER_DATA_CURATION_UTILS_COMMIT}#egg=aind-bwnm-fiber-data-curation-utils
