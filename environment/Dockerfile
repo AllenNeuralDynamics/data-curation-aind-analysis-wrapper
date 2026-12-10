@@ -1,4 +1,3 @@
-# hash:sha256:42f0e062e2df8c3300839ddf218f16d11c48dc29f97c23cd191a794304a92c51
 ARG REGISTRY_HOST
 FROM $REGISTRY_HOST/codeocean/mambaforge3:24.5.0-0-python3.12.4-ubuntu22.04
 
@@ -12,6 +11,12 @@ ENV DOCDB_COLLECTION=dynamic-foraging-nm
 ENV CODEOCEAN_DOMAIN=codeocean.allenneuraldynamics.org
 ENV CODEOCEAN_EMAIL=rachel.lee@alleninstitute.org
 ENV ANALYSIS_BUCKET=aind-analysis-prod-o5171v/dynamic-foraging-nm
+
+ENV AIND_NWB_UTILS_COMMIT=v0.2.6
+ENV AIND_PAVLOVIAN_DATA_UTILS_COMMIT=6644373300a243f0ab0298d16d310ca14e62a8cd
+ENV AIND_DYNAMIC_FORAGING_BASIC_ANALYSIS_COMMIT=v0.4.8
+ENV AIND_DYNAMIC_FORAGING_DATA_UTILS_COMMIT=v0.1.53
+ENV RACHEL_ANALYSIS_UTILS_COMMIT=864550d55356ecb4906d05801cdae694bd000fde
 
 RUN --mount=type=secret,id=git-access-token \
     GIT_ACCESS_TOKEN="$(cat /run/secrets/git-access-token)" \
@@ -40,13 +45,8 @@ RUN --mount=type=secret,id=git-access-token \
     xarray==2025.7.1 \
     zarr==2.18.6 \
     aind_hierarchical_bootstrap \
-    -e git+https://github.com/AllenNeuralDynamics/aind-nwb-utils.git@v0.2.6#egg=aind_nwb_utils \
-    -e git+https://github.com/AllenNeuralDynamics/aind-pavlovian-data-utils@6644373300a243f0ab0298d16d310ca14e62a8cd#egg=aind-pavlovian-data-utils \
-    -e git+https://github.com/AllenNeuralDynamics/aind-dynamic-foraging-basic-analysis.git@c6de49762942004b2673bdf6a6d576a31ea867dd#egg=aind-dynamic-foraging-basic-analysis \
-    -e git+https://github.com/AllenNeuralDynamics/aind-dynamic-foraging-data-utils.git@v0.1.53#egg=aind-dynamic-foraging-data-utils \
-    -e git+https://github.com/AllenNeuralDynamics/rachel-analysis-utils@864550d55356ecb4906d05801cdae694bd000fde#egg=rachel-analysis-utils
-
-
-COPY postInstall /
-RUN --mount=type=secret,id=secrets . /run/secrets/secrets \
-    && /postInstall
+    -e git+https://github.com/AllenNeuralDynamics/aind-nwb-utils.git@${AIND_NWB_UTILS_COMMIT}#egg=aind_nwb_utils \
+    -e git+https://github.com/AllenNeuralDynamics/aind-pavlovian-data-utils@${AIND_PAVLOVIAN_DATA_UTILS_COMMIT}#egg=aind-pavlovian-data-utils \
+    -e git+https://github.com/AllenNeuralDynamics/aind-dynamic-foraging-basic-analysis.git@${AIND_DYNAMIC_FORAGING_BASIC_ANALYSIS_COMMIT}#egg=aind-dynamic-foraging-basic-analysis \
+    -e git+https://github.com/AllenNeuralDynamics/aind-dynamic-foraging-data-utils.git@${AIND_DYNAMIC_FORAGING_DATA_UTILS_COMMIT}#egg=aind-dynamic-foraging-data-utils \
+    -e git+https://github.com/AllenNeuralDynamics/rachel-analysis-utils@${RACHEL_ANALYSIS_UTILS_COMMIT}#egg=rachel-analysis-utils
