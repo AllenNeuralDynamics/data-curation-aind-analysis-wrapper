@@ -1,4 +1,20 @@
 {
+    # VR foraging: 
+        "s3_location": [
+        "s3://aind-open-data/808054_2026-04-16_19-38-24_processed_2026-04-17_15-47-55"
+    ],
+    "asset_name": [
+        "808054_2026-04-16_19-38-24_processed_2026-04-17_15-47-55"
+    ],
+    "docdb_record_id": [
+        "1750a84b-f873-4845-bd21-13b6520235fb"
+    ],
+    "file_location": [
+        "s3://aind-open-data/808054_2026-04-16_19-38-24_processed_2026-04-17_15-47-55/nwb/808054_2026-04-16_19-38-24.nwb"
+    ],
+
+
+    # Pav example
 
         "s3_location": [
         "s3://codeocean-s3datasetsbucket-1u41qdg42ur9/4c2d2a94-59f0-4331-a32c-2440a95e6925"
