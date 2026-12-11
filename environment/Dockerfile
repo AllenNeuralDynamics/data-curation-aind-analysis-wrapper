@@ -12,7 +12,7 @@ ENV CODEOCEAN_DOMAIN=codeocean.allenneuraldynamics.org
 ENV CODEOCEAN_EMAIL=rachel.lee@alleninstitute.org
 ENV ANALYSIS_BUCKET=aind-analysis-prod-o5171v/dynamic-foraging-nm
 
-ENV AIND_NWB_UTILS_COMMIT=v0.2.6
+ENV AIND_NWB_UTILS_COMMIT=v0.2.10
 ENV AIND_PAVLOVIAN_DATA_UTILS_COMMIT=6644373300a243f0ab0298d16d310ca14e62a8cd
 ENV AIND_DYNAMIC_FORAGING_BASIC_ANALYSIS_COMMIT=v0.4.8
 ENV AIND_DYNAMIC_FORAGING_DATA_UTILS_COMMIT=v0.1.62
@@ -54,3 +54,7 @@ RUN --mount=type=secret,id=git-access-token \
     -e git+https://github.com/AllenNeuralDynamics/aind-dynamic-foraging-data-utils.git@${AIND_DYNAMIC_FORAGING_DATA_UTILS_COMMIT}#egg=aind-dynamic-foraging-data-utils \
     -e git+https://github.com/AllenNeuralDynamics/rachel-analysis-utils@${RACHEL_ANALYSIS_UTILS_COMMIT}#egg=rachel-analysis-utils \
     -e git+https://github.com/AllenNeuralDynamics/aind-bwnm-fiber-data-curation-utils@${AIND_BWNM_FIBER_DATA_CURATION_UTILS_COMMIT}#egg=aind-bwnm-fiber-data-curation-utils
+
+COPY postInstall /
+RUN --mount=type=secret,id=secrets . /run/secrets/secrets \
+    && /postInstall
